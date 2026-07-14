@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Employee Record Verification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<header class="bar" id="bar" hidden>
+  <div class="bar-left">
+    <span class="mark">ER</span>
+    <span class="bar-title">Employee Record</span>
+  </div>
+  <div class="bar-right">
+    <span class="live" id="live"><i></i><span id="live-text">connecting</span></span>
+    <span class="surface-tag" id="surface-tag">Web</span>
+    <button class="link-btn" id="signout">Sign out</button>
+  </div>
+</header>
+
+<!-- ================= AUTH ================= -->
+<main class="auth" id="auth">
+  <div class="auth-card">
+    <p class="eyebrow">Internal · Proof of concept</p>
+    <h1>Employee Record<br>Verification</h1>
+    <p class="auth-lede">Check what we hold about you. Correct it if it is wrong. Sign it off.
+      Nothing opens until you do.</p>
+
+    <label class="field">
+      <span>Work email</span>
+      <input id="email" type="email" autocomplete="email" placeholder="you@example.com" />
+    </label>
+    <label class="field">
+      <span>Password</span>
+      <input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters" />
+    </label>
+
+    <div class="auth-actions">
+      <button class="btn primary" id="signin">Sign in</button>
+      <button class="btn ghost" id="signup">Create account</button>
+    </div>
+    <p class="msg" id="auth-msg"></p>
+    <p class="fineprint">Test data only. Do not enter a real Aadhaar, PAN, bank or salary detail in this POC.</p>
+  </div>
+</main>
+
+<!-- ================= APP (blurred until gate opens) ================= -->
+<main class="app" id="app" hidden>
+
+  <section class="panel">
+    <h2 class="panel-h">Held by HR</h2>
+    <p class="panel-sub">Read-only. The database returns these rows only when your gate is open.</p>
+    <dl class="ledger" id="hr-ledger"></dl>
+  </section>
+
+  <section class="panel">
+    <h2 class="panel-h">Your details</h2>
+    <p class="panel-sub">You declared these correct. Edit and they will need signing off again.</p>
+    <dl class="ledger" id="my-ledger"></dl>
+    <button class="btn ghost sm" id="open-edit">Edit my details</button>
+  </section>
+
+  <section class="panel">
+    <h2 class="panel-h">Optional uses</h2>
+    <p class="panel-sub">Not needed for your job. Switch off any time — that is the point of them.</p>
+    <div id="consents"></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="panel-h">Audit trail</h2>
+    <p class="panel-sub">Append-only. Nothing here can be edited or deleted, by you or by HR.</p>
+    <ol class="trail" id="trail"></ol>
+  </section>
+
+</main>
+
+<!-- ================= GATE: NOTICE (pop-up 1) ================= -->
+<div class="scrim" id="gate-notice" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="notice-title">
+    <p class="step">Step 1 of 2</p>
+    <h2 id="notice-title"></h2>
+    <div class="notice-body" id="notice-body"></div>
+    <label class="check">
+      <input type="checkbox" id="notice-check" />
+      <span>I have read this notice.</span>
+    </label>
+    <button class="btn primary block" id="notice-continue" disabled>Continue</button>
+    <p class="locked-note">This window has no close button. That is deliberate.</p>
+  </div>
+</div>
+
+<!-- ================= GATE: DECLARATION (pop-up 1b) ================= -->
+<div class="scrim" id="gate-declare" hidden>
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="declare-title">
+    <p class="step">Step 2 of 2</p>
+    <h2 id="declare-title">Is this correct?</h2>
+    <p class="modal-sub">Read every line. If one character is wrong, choose <em>Something is wrong</em>.</p>
+    <dl class="ledger tight" id="declare-ledger"></dl>
+    <p class="warn" id="incomplete-warn" hidden>Some fields are still empty. Fill them in before you can sign off.</p>
+    <div class="modal-actions">
+      <button class="btn primary" id="declare-yes">Everything above is correct</button>
+      <button class="btn ghost" id="declare-no">Something is wrong</button>
+    </div>
+    <p class="locked-note">Version <span id="declare-version">1</span> of your record.</p>
+  </div>
+</div>
+
+<!-- ================= UPDATE FORM (pop-up 2) ================= -->
+<div class="scrim" id="gate-edit" hidden>
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+    <p class="step">Correction</p>
+    <h2 id="edit-title">Fix your details</h2>
+    <p class="modal-sub">Every change is logged with the old value and the new value.</p>
+    <div class="form-grid" id="edit-form"></div>
+    <div class="modal-actions">
+      <button class="btn primary" id="edit-save">Save changes</button>
+      <button class="btn ghost" id="edit-cancel">Back</button>
+    </div>
+    <p class="msg" id="edit-msg"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
